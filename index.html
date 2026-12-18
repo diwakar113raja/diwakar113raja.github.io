@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diwakar Khadka | IT Portfolio</title>
+  <meta name="description" content="Diwakar Khadka’s IT portfolio. Explore his Python and JavaScript experience, try an interactive grade calculator and browse his photo journal.">
+  <meta name="theme-color" content="#f8f8fc">
+  <link rel="icon" href="img/dk.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="js/sculpture.js"></script>
+  <script defer src="js/portfolio.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5Zm0 0v6h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="tools" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#home" aria-label="Diwakar Khadka, home">DK<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Work</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="nav-actions">
+        <button hidden id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+        </button>
+        <a class="button" href="#contact"><span>Get in touch</span><span class="short">Contact</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="name">
+      <div>
+        <p class="eyebrow"><img src="img/web/13.jpg" alt=""> IT undergraduate</p>
+        <h1 id="name"><span class="name-line">Diwakar</span> <span class="name-line">Khadka<span>.</span></span></h1>
+        <p class="intro">I build interactive websites and practical tools with JavaScript and Python.</p>
+        <div class="actions">
+          <a class="button" href="#projects">View my work <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <button class="resume-link" hidden><svg aria-hidden="true"><use href="#document"/></svg> View résumé</button>
+        </div>
+      </div>
+      <figure class="art">
+        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <canvas id="sculpture" width="1080" height="1080" tabindex="0" aria-label="Iridescent knot. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+        <figcaption><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7C-3 9-1 17 12 17s15-8 5-10M8 13l4 4-4 4"/></svg> Drag to rotate <button id="motion" type="button">Pause</button>
+          <span class="finishes" role="group" aria-label="Sculpture finish">
+            <button type="button" aria-label="Iridescent violet" title="Iridescent violet" aria-pressed="true"></button>
+            <button type="button" aria-label="Molten gold" title="Molten gold" aria-pressed="false"></button>
+            <button type="button" aria-label="Liquid silver" title="Liquid silver" aria-pressed="false"></button>
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="skills-strip" aria-hidden="true">
+      <div>JavaScript <b>✳</b> Python <b>✳</b> HTML <b>✳</b> CSS <b>✳</b> Databases <b>✳</b> Web development <b>✳</b></div>
+    </div>
+    <section id="about" class="wrap split" aria-labelledby="bio-title">
+      <div>
+        <p class="eyebrow">01 <span class="line"></span> Background</p>
+        <h2 id="bio-title">About me</h2>
+        <p>I’ve completed two years of undergraduate IT coursework. My projects have taken me from writing Python programs to building web pages and working with databases.</p>
+        <p>During my internships, I worked with teammates on shared projects and learned how IT teams plan and manage their work.</p>
+      </div>
+      <dl id="experience">
+        <div><dt><svg aria-hidden="true"><use href="#code"/></svg>Development</dt><dd>Python, JavaScript and web development</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#database"/></svg>Data &amp; systems</dt><dd>Database management and system administration</dd></div>
+        <div><dt><svg aria-hidden="true"><use href="#tools"/></svg>Business tools</dt><dd>Microsoft Excel, PowerPoint and Tally</dd></div>
+      </dl>
+    </section>
+
+    <section id="projects" class="work" aria-labelledby="work-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">02 <span class="line"></span> Interactive project</p>
+          <h2 id="work-title">Grade calculator</h2>
+          <p>Enter your scores to see your weighted grade, or set a target to find out what you need on the final exam.</p>
+          <p>Leave the final exam score blank if you don’t know it yet. The weights should add up to 100%. The calculator runs entirely in your browser.</p>
+          <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </div>
+        <noscript><p>Enable JavaScript to try the grade calculator.</p></noscript>
+        <form id="calculator" aria-label="Weighted grade calculator" hidden>
+          <div class="result">
+            <div class="dial" aria-hidden="true"></div>
+            <div><label for="grade">Weighted grade</label><output id="grade" for="s1 s2 s3 w1 w2 w3"></output></div>
+            <button type="reset">Reset</button>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Assessment</th><th scope="col">Score (%)</th><th scope="col">Weight (%)</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Assignments</th>
+                <td><input type="number" id="s1" aria-label="Assignments score in percent" required min="0" max="100" step="any" inputmode="decimal" value="90"></td>
+                <td><input type="number" id="w1" aria-label="Assignments weight in percent" required min="0" max="100" step="any" inputmode="decimal" value="30"></td>
+              </tr>
+              <tr>
+                <th scope="row">Midterm</th>
+                <td><input type="number" id="s2" aria-label="Midterm score in percent" required min="0" max="100" step="any" inputmode="decimal" value="80"></td>
+                <td><input type="number" id="w2" aria-label="Midterm weight in percent" required min="0" max="100" step="any" inputmode="decimal" value="30"></td>
+              </tr>
+              <tr>
+                <th scope="row">Final exam</th>
+                <td><input type="number" id="s3" aria-label="Final exam score in percent (optional)" placeholder="?" min="0" max="100" step="any" inputmode="decimal" value="85"></td>
+                <td><input type="number" id="w3" aria-label="Final exam weight in percent" required min="0" max="100" step="any" inputmode="decimal" value="40"></td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="weight-status" role="status"></p>
+          <div class="planner">
+            <label for="target">Target course grade (%)</label>
+            <input id="target" type="number" min="0" max="100" step="any" inputmode="decimal" value="90">
+            <p id="needed" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="gallery" class="wrap" aria-labelledby="gallery-title">
+      <p class="eyebrow">03 <span class="line"></span> Outside class</p>
+      <div class="row">
+        <h2 id="gallery-title">Photo journal</h2>
+        <div class="filters" role="group" aria-label="Filter photos" hidden>
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Portraits</button>
+          <button aria-pressed="false">Places</button>
+          <button aria-pressed="false">Events</button>
+        </div>
+      </div>
+      <div class="grid">
+        <a href="img/web/3.jpg" data-group="Portraits">
+          <img loading="lazy" src="img/web/3.jpg" alt="">
+          <span>Mirror portrait with friends<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="img/web/6.jpg" data-group="Places">
+          <img loading="lazy" src="img/web/6.jpg" alt="">
+          <span>Sunset over the rooftops<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="img/web/11.jpg" data-group="Events">
+          <img loading="lazy" src="img/web/11.jpg" alt="">
+          <span>Traditional dress<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="img/web/5.jpg" data-group="Places">
+          <img loading="lazy" src="img/web/5.jpg" alt="">
+          <span>Pigeons in the square<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="img/web/9.jpg" data-group="Portraits">
+          <img loading="lazy" src="img/web/9.jpg" alt="">
+          <span>Portrait at Chandragiri<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <a href="img/web/12.jpg" data-group="Events">
+          <img loading="lazy" src="img/web/12.jpg" alt="">
+          <span>Guests in Dhaka topis<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <p class="eyebrow">04 <span class="line"></span> Contact</p>
+      <h2>Get in touch</h2>
+      <a class="email" href="mailto:diwakar113khadka@gmail.com">diwakar113khadka@gmail.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="contacts">
+        <a href="tel:+16142902752">+1 614 290 2752</a>
+        <a href="https://wa.me/16142902752">WhatsApp ↗</a>
+        <a href="https://www.facebook.com/profile.php?id=61556116035456">Facebook ↗</a>
+        <a href="https://www.threads.net/@sko_diwakar_jee">Threads ↗</a>
+      </div>
+      <div class="row">© Diwakar Khadka<a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <dialog id="viewer" aria-label="Photo viewer">
+    <button class="close" aria-label="Close photo"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <img alt="">
+    <div class="row">
+      <button aria-label="Previous photo"><svg class="reverse" aria-hidden="true"><use href="#right"/></svg></button>
+      <span aria-live="polite"></span>
+      <button aria-label="Next photo"><svg aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+  </dialog>
+
+  <dialog id="resume" aria-labelledby="resume-name">
+    <button class="close" aria-label="Close résumé"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <article>
+      <p class="eyebrow">IT undergraduate</p>
+      <h2 id="resume-name">Diwakar Khadka</h2>
+      <address><a href="mailto:diwakar113khadka@gmail.com">diwakar113khadka@gmail.com</a> · <a href="tel:+16142902752">+1 614 290 2752</a></address>
+      <h3>Education</h3>
+      <p>Two years of undergraduate coursework in information technology, including programming, web development, database management and system administration.</p>
+      <h3>Internship experience</h3>
+      <p>Collaborated with peers on IT projects and gained practical experience with team communication and project planning.</p>
+      <h3>Skills</h3>
+      <p>Python, JavaScript, HTML, CSS, Microsoft Excel, PowerPoint and Tally.</p>
+      <h3>Web projects</h3>
+      <p><strong>Grade calculator</strong> — A JavaScript calculator with input validation and a live visualization of weighted scores.</p>
+      <p><strong>Personal portfolio</strong> — A responsive website with a filterable gallery and keyboard navigation.</p>
+    </article>
+    <button class="button print">Print / Save PDF <svg aria-hidden="true"><use href="#document"/></svg></button>
+  </dialog>
+</body>
+</html>
