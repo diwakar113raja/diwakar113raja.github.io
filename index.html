@@ -214,31 +214,14 @@
   </dialog>
 
 <style>
-.dk-water { position:fixed; inset:0; z-index:2147483000; pointer-events:none; overflow:hidden; }
-.dk-wave { position:absolute; width:260px; height:260px; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle, transparent 38%, rgba(130,190,255,.08) 48%, rgba(160,210,255,.22) 53%, transparent 64%); backdrop-filter:url(#dk-water-filter); -webkit-mask-image:radial-gradient(circle,transparent 25%,black 48%,transparent 73%); mask-image:radial-gradient(circle,transparent 25%,black 48%,transparent 73%); animation:dk-wave 850ms ease-out forwards; }
-@keyframes dk-wave { from { transform:translate(-50%,-50%) scale(.28); opacity:.9; } to { transform:translate(-50%,-50%) scale(1.65); opacity:0; } }
+.dk-water{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden}
+.dk-wave{position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,transparent 32%,rgba(99,75,220,.13) 42%,rgba(70,145,235,.36) 48%,rgba(255,255,255,.65) 50%,rgba(93,73,220,.24) 53%,transparent 65%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);mask-image:radial-gradient(circle,transparent 28%,black 47%,transparent 70%);animation:dk-wave 900ms ease-out forwards}
+@keyframes dk-wave{from{transform:translate(-50%,-50%) scale(.22);opacity:1}to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dk-water{display:none}}
 </style>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="dk-water-filter" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="dk-water" aria-hidden="true"></div>
 <script>
-(() => {
- const layer=document.querySelector('.dk-water');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let last=0, x=-1000,y=-1000;
- function wave(e, force=false){
-  if(reduced.matches || document.querySelector('dialog[open]')) return;
-  const now=performance.now();
-  if(!force && (now-last<65 || Math.hypot(e.clientX-x,e.clientY-y)<18)) return;
-  last=now;x=e.clientX;y=e.clientY;
-  const el=document.createElement('div');el.className='dk-wave';el.style.left=x+'px';el.style.top=y+'px';
-  layer.append(el);el.addEventListener('animationend',()=>el.remove(),{once:true});
-  setTimeout(()=>el.remove(),1000);
-  while(layer.children.length>14)layer.firstElementChild.remove();
- }
- window.addEventListener('pointermove',e=>wave(e),{passive:true});
- window.addEventListener('pointerdown',e=>wave(e,true),{passive:true});
-})();
+(()=>{const layer=document.querySelector('.dk-water');let last=0;function wave(e,force=false){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.querySelector('dialog[open]'))return;const now=performance.now();if(!force&&now-last<45)return;last=now;const el=document.createElement('div');el.className='dk-wave';el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';layer.append(el);setTimeout(()=>el.remove(),950);while(layer.children.length>24)layer.firstElementChild.remove();}window.addEventListener('pointermove',e=>wave(e),{passive:true});window.addEventListener('pointerdown',e=>wave(e,true),{passive:true});})();
 </script>
 
 </body>
