@@ -40,6 +40,18 @@
 #dk-coverflow .dk-photo-card{position:absolute;top:50%;left:50%;width:var(--photo-card);height:84%;padding:0;border:1px solid #9b94ad55;border-radius:24px;overflow:hidden;background:#17171e;color:white;box-shadow:0 16px 42px #19172425;cursor:pointer;transition:transform .42s cubic-bezier(.2,.7,.2,1),opacity .35s;transform:translate(-50%,-50%) translateX(var(--offset)) scale(var(--scale)) rotateY(var(--angle));opacity:var(--opacity);z-index:var(--depth);text-align:left;outline-offset:-5px}
 #dk-coverflow .dk-photo-card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #dk-coverflow .dk-photo-card span{position:absolute;inset:auto 0 0;padding:32px 16px 16px;background:linear-gradient(transparent,#111018d9);color:white;font-weight:600;font-size:clamp(.75rem,1.5vw,1rem);pointer-events:none}
+
+/* Side-card preview: lean toward the viewer before selection. */
+#dk-coverflow .dk-photo-card[aria-hidden="false"]{pointer-events:auto!important}
+#dk-coverflow .dk-photo-card[aria-hidden="true"]{pointer-events:none!important}
+@media (hover:hover) and (pointer:fine){
+  #dk-coverflow .dk-photo-card[aria-current="false"][aria-hidden="false"]:hover{
+    transform:translate(-50%,-50%) translateX(var(--offset)) translateY(-10px) scale(var(--preview-scale)) rotateY(var(--preview-angle));
+    opacity:1;z-index:11;box-shadow:0 22px 48px #08061366;border-color:#a99bef;
+  }
+}
+#dk-coverflow .dk-photo-card:focus-visible{outline:2px solid #9d87ff;outline-offset:-4px}
+
 #dk-coverflow .dk-photo-card[aria-current=true]{box-shadow:0 20px 50px #19172440}
 #dk-coverflow .dk-photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:12;width:42px;height:42px;border-radius:50%;border:1px solid #aaa6;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#15151a;box-shadow:0 4px 20px #2222;cursor:pointer}
 #dk-coverflow .dk-photo-prev{left:10px}#dk-coverflow .dk-photo-next{right:10px}
@@ -304,7 +316,7 @@
     cards.forEach((card,i)=>{
       let d=i-index;if(d>n/2)d-=n;if(d<-n/2)d+=n;
       const a=Math.abs(d);
-      card.style.setProperty('--offset',(d*60)+'%');card.style.setProperty('--scale',String(Math.max(.65,1-a*.17)));card.style.setProperty('--angle',(d===0?0:d>0?-20:20)+'deg');card.style.setProperty('--depth',String(10-a));card.style.setProperty('--opacity',a>2?'0':a===0?'1':a===1?'.82':'.35');
+      card.style.setProperty('--preview-scale',String(a===1?.96:.82));card.style.setProperty('--preview-angle',(d>0?-7:7)+'deg');card.style.setProperty('--offset',(d*60)+'%');card.style.setProperty('--scale',String(Math.max(.65,1-a*.17)));card.style.setProperty('--angle',(d===0?0:d>0?-20:20)+'deg');card.style.setProperty('--depth',String(10-a));card.style.setProperty('--opacity',a>2?'0':a===0?'1':a===1?'.82':'.35');
       card.style.pointerEvents=a>2?'none':'auto';card.tabIndex=a>2?-1:0;
       card.setAttribute('aria-current',String(i===index));card.setAttribute('aria-hidden',String(a>2));
       card.setAttribute('aria-label',list[i].name+(i===index?', open full photo':', bring photo to center'));
@@ -317,10 +329,11 @@
   function rebuild(group){
     list=group==='All'?photos.slice():photos.filter(p=>p.group===group);index=0;
     cards.forEach(c=>c.remove());dots.replaceChildren();
-    cards=list.map((p,i)=>{const card=document.createElement('button');card.type='button';card.className='dk-photo-card';const im=document.createElement('img');im.src=p.url;im.alt=p.name;im.draggable=false;const label=document.createElement('span');label.textContent=p.name;card.append(im,label);card.addEventListener('click',()=>{if(Date.now()<suppressClickUntil)return;if(i===index)open();else go(i)});stage.append(card);return card});
+    cards=list.map((p,i)=>{const card=document.createElement('button');card.type='button';card.className='dk-photo-card';const im=document.createElement('img');im.src=p.url;im.alt=p.name;im.draggable=false;const label=document.createElement('span');label.textContent=p.name;card.append(im,label);card.dataset.photoIndex=String(i);stage.append(card);return card});
     dotButtons=list.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='dk-photo-dot';b.setAttribute('aria-label','Show '+p.name);b.addEventListener('click',()=>go(i));dots.append(b);return b});render();
   }
   ['All',...new Set(photos.map(p=>p.group))].forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g;b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rebuild(g)});filters.append(b)});
+  stage.addEventListener('click',e=>{const card=e.target.closest('.dk-photo-card');if(!card||!stage.contains(card))return;e.preventDefault();e.stopImmediatePropagation();if(Date.now()<suppressClickUntil)return;const i=Number(card.dataset.photoIndex);if(i===index)open();else go(i)},{capture:true});
   panel.querySelector('.dk-photo-prev').addEventListener('click',()=>go(index-1));
   panel.querySelector('.dk-photo-next').addEventListener('click',()=>go(index+1));
   panel.querySelector('.dk-photo-expand').addEventListener('click',open);
