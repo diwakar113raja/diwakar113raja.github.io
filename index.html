@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diwakar Khadka | IT Portfolio</title>
+  <title>Diwakar Khadka | Computer Science & Development</title>
   <meta name="description" content="Diwakar Khadka’s IT portfolio. Explore his Python and JavaScript experience, try an interactive grade calculator and browse his photo journal.">
   <meta name="theme-color" content="#f8f8fc">
   <link rel="icon" href="img/dk.svg" type="image/svg+xml">
@@ -11,6 +11,9 @@
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="js/sculpture.js"></script>
   <script defer src="js/portfolio.js"></script>
+<style>
+:root{scroll-padding-top:110px}body>header.wrap{position:sticky;top:12px;z-index:100;padding:0!important;margin-top:12px;margin-bottom:12px}body>header.wrap nav{padding:12px 22px!important;border:1px solid rgba(150,140,190,.25)!important;border-radius:40px;background:color-mix(in srgb,var(--paper,#f8f8fc) 80%,transparent);backdrop-filter:blur(20px) saturate(150%);box-shadow:0 8px 32px #16102a12}body{background-image:radial-gradient(ellipse 55% 600px at 80% 300px,#7961ff30,transparent)!important}.dk-resume{font-weight:600;text-decoration:none;color:inherit}.dk-tech{padding-block:28px 56px}.dk-tech-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.dk-tech-item{display:grid;justify-items:center;gap:10px;padding:20px 6px;border:1px solid #8e82b43b;border-radius:20px;background:#8d7bff09;transition:transform .2s}.dk-tech-item:hover{transform:translateY(-6px)}.dk-tech-item span{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#bcb2ff,#5141bf);color:white;font-weight:800;box-shadow:inset 0 1px 2px #fff9,0 6px 15px #6953c433}.dk-tech-item strong{font-size:13px}.dk-selected{padding-block:64px}.dk-bento{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:24px}.dk-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:220px;padding:26px;border:1px solid #8e82b44d;border-radius:28px;background:linear-gradient(145deg,#8472ff18,#8472ff04);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}.dk-tile:hover{transform:translateY(-4px);box-shadow:0 14px 40px #7762c522}.dk-feature{grid-row:span 2}.dk-kicker{font-size:11px;letter-spacing:.13em;font-weight:700}.dk-art{font-size:54px;line-height:1;font-weight:800;color:#7861e5}.dk-feature .dk-art{font-size:110px}.dk-tile h3{font-size:26px;margin:0}.dk-tile p{margin:0}.dk-repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}.dk-repos a{padding:20px;border:1px solid #8e82b44d;border-radius:18px;color:inherit;text-decoration:none;overflow-wrap:anywhere}.dk-repos small{display:block;opacity:.75;margin-top:8px}.dk-reveal{animation:dk-enter .65s ease both}@keyframes dk-enter{from{opacity:.35;transform:translateY(16px)}to{opacity:1;transform:none}}@media(max-width:720px){.dk-tech-grid{grid-template-columns:repeat(3,1fr)}.dk-bento,.dk-repos{grid-template-columns:1fr}.dk-feature{grid-row:auto}body>header.wrap nav{padding:8px 12px!important}.dk-selected{padding-block:40px}}@media(prefers-reduced-motion:reduce){.dk-reveal{animation:none}.dk-tile,.dk-tech-item{transition:none}}
+</style>
 </head>
 <body id="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +32,7 @@
       <a class="logo" href="#home" aria-label="Diwakar Khadka, home">DK<span>.</span></a>
       <div class="nav-links">
         <a href="#about">About</a>
-        <a href="#projects">Work</a>
+        <a href="#selected-work">Work</a>
         <a href="#gallery">Gallery</a>
       </div>
       <div class="nav-actions">
@@ -45,12 +48,12 @@
   <main id="main">
     <section class="wrap hero" aria-labelledby="name">
       <div>
-        <p class="eyebrow"><img src="img/web/13.jpg" alt=""> IT undergraduate</p>
+        <p class="eyebrow"><img src="img/web/13.jpg" alt=""> Computer Science student</p>
         <h1 id="name"><span class="name-line">Diwakar</span> <span class="name-line">Khadka<span>.</span></span></h1>
-        <p class="intro">I build interactive websites and practical tools with JavaScript and Python.</p>
+        <p class="intro">Building interactive digital experiences and practical software. Exploring AI, robotics and software engineering.</p>
         <div class="actions">
-          <a class="button" href="#projects">View my work <svg aria-hidden="true"><use href="#down"/></svg></a>
-          <button class="resume-link" hidden><svg aria-hidden="true"><use href="#document"/></svg> View résumé</button>
+          <a class="button" href="#selected-work">View my work <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="dk-resume" href="Diwakar_Khadka_Resume.pdf" target="_blank" rel="noopener">View résumé PDF ↗</a><button class="resume-link" hidden style="display:none"><svg aria-hidden="true"><use href="#document"/></svg> View résumé</button>
         </div>
       </div>
       <figure class="art">
@@ -66,9 +69,8 @@
       </figure>
     </section>
 
-    <div class="skills-strip" aria-hidden="true">
-      <div>JavaScript <b>✳</b> Python <b>✳</b> HTML <b>✳</b> CSS <b>✳</b> Databases <b>✳</b> Web development <b>✳</b></div>
-    </div>
+    <section class="wrap dk-tech" aria-label="Technologies">
+      <p class="eyebrow">My toolkit</p><div class="dk-tech-grid"><div class="dk-tech-item"><span aria-hidden="true">Py</span><strong>Python</strong></div><div class="dk-tech-item"><span aria-hidden="true">J</span><strong>Java</strong></div><div class="dk-tech-item"><span aria-hidden="true">JS</span><strong>JavaScript</strong></div><div class="dk-tech-item"><span aria-hidden="true">&lt;/&gt;</span><strong>HTML</strong></div><div class="dk-tech-item"><span aria-hidden="true">#</span><strong>CSS</strong></div><div class="dk-tech-item"><span aria-hidden="true">DB</span><strong>Databases</strong></div></div></section>
     <section id="about" class="wrap split" aria-labelledby="bio-title">
       <div>
         <p class="eyebrow">01 <span class="line"></span> Background</p>
@@ -83,6 +85,12 @@
       </dl>
     </section>
 
+<section id="selected-work" class="wrap dk-selected"><p class="eyebrow">02 · Selected work</p><h2>Ideas into reality.</h2><div class="dk-bento">
+<a class="dk-tile dk-feature" href="#projects"><span class="dk-kicker">INTERACTIVE TOOL · 01</span><span class="dk-art" aria-hidden="true">A<span>+</span></span><h3>Grade calculator</h3><p>Calculate weighted grades and plan your final exam.</p><span>Try the calculator ↗</span></a>
+<a class="dk-tile" href="https://github.com/diwakar113raja?tab=repositories"><span class="dk-kicker">CODE · 02</span><span class="dk-art" aria-hidden="true">&lt;/&gt;</span><h3>GitHub projects</h3><p>Explore my repositories and programming work.</p><span>Browse repositories ↗</span></a>
+<a class="dk-tile" href="#home"><span class="dk-kicker">WEB EXPERIENCE · 03</span><span class="dk-art" aria-hidden="true">◉</span><h3>Interactive portfolio</h3><p>3D sculpture, liquid glass and responsive design.</p><span>Explore experience ↗</span></a>
+</div></section>
+<section class="wrap dk-selected" id="github-activity"><p class="eyebrow">Open source</p><h2>On GitHub.</h2><p id="dk-repo-status" role="status">Explore my public repositories.</p><div id="dk-repos" class="dk-repos"></div><a href="https://github.com/diwakar113raja">View GitHub profile ↗</a></section>
     <section id="projects" class="work" aria-labelledby="work-title">
       <div class="wrap split">
         <div>
@@ -197,7 +205,7 @@
   <dialog id="resume" aria-labelledby="resume-name">
     <button class="close" aria-label="Close résumé"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <article>
-      <p class="eyebrow">IT undergraduate</p>
+      <p class="eyebrow">Computer Science student</p>
       <h2 id="resume-name">Diwakar Khadka</h2>
       <address><a href="mailto:diwakar113khadka@gmail.com">diwakar113khadka@gmail.com</a> · <a href="tel:+16142902752">+1 614 290 2752</a></address>
       <h3>Education</h3>
@@ -234,5 +242,8 @@
 })();
 </script>
 
+<script>
+(()=>{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('dk-reveal');observer.unobserve(e.target)}},{threshold:.12});document.querySelectorAll('.dk-tile,.dk-tech-item,#about,#gallery').forEach(el=>observer.observe(el));}const status=document.getElementById('dk-repo-status'),list=document.getElementById('dk-repos');fetch('https://api.github.com/users/diwakar113raja/repos?sort=updated&per_page=6').then(r=>{if(!r.ok)throw Error();return r.json()}).then(repos=>{if(!Array.isArray(repos))throw Error();status.textContent=repos.length?'Recently updated public repositories':'No public repositories returned.';for(const repo of repos){const a=document.createElement('a');a.href=repo.html_url;const name=document.createElement('strong');name.textContent=repo.name;const meta=document.createElement('small');meta.textContent=(repo.language||'Repository')+' · ★ '+repo.stargazers_count;a.append(name,meta);list.append(a)}}).catch(()=>{status.textContent='Live repository data is unavailable. Visit my GitHub profile below.'});})();
+</script>
 </body>
 </html>
